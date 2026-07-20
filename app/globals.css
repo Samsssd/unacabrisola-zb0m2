@@ -8,26 +8,42 @@
  * the @theme inline mapping so Tailwind utilities like bg-primary keep working.
  */
 :root {
-  --background: #fdfcfa;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f5f3f0;
-  --muted-foreground: #78716c;
-  --border: #e7e2dc;
-  --input: #e7e2dc;
-  --primary: #1c1917;
-  --primary-foreground: #fdfcfa;
-  --secondary: #f5f3f0;
-  --secondary-foreground: #1c1917;
-  --accent: #ea683c;
+  /* System font fallbacks (no remote assets in this sandbox) */
+  --font-geist-sans: var(--font-body-src), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ── Decided brand palette (light mode) ── */
+  --canvas: #f7f4ef;   /* page background, warm off-white */
+  --ink: #1a1a1a;      /* primary text, near-black */
+  --graphite: #4a4a4a; /* secondary text, muted */
+  --copper: #c2703a;   /* primary accent, warm refurbished metal */
+  --signal: #2d7d6a;   /* secondary accent, trust/eco signal green */
+  --bone: #e8e2d6;     /* card surface, subtle warm panel */
+
+  /* ── Required design tokens, mapped to palette roles ── */
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--bone);
+  --card-foreground: var(--ink);
+  --muted: var(--bone);
+  --muted-foreground: var(--graphite);
+  --border: rgba(74, 74, 74, 0.18);
+  --input: rgba(74, 74, 74, 0.22);
+  --primary: var(--ink);
+  --primary-foreground: var(--canvas);
+  --secondary: var(--bone);
+  --secondary-foreground: var(--ink);
+  --accent: var(--copper);
   --accent-foreground: #ffffff;
-  --destructive: #dc2626;
-  --ring: #ea683c;
+  --destructive: #b3261e;
+  --ring: var(--copper);
   --radius: 0.75rem;
+  --font-display: var(--font-display-src), system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 @theme inline {
+  --font-display: var(--font-display);
+  /* Required token mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -45,13 +61,57 @@
   --color-destructive: var(--destructive);
   --color-ring: var(--ring);
   --radius-app: var(--radius);
+
+  /* Named brand colors so the page can use bg-[var(--copper)] etc. */
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-copper: var(--copper);
+  --color-signal: var(--signal);
+  --color-bone: var(--bone);
+
+  /* Font tokens */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--copper);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
